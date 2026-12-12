@@ -12,6 +12,7 @@ import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.webkit.JavascriptInterface;
 import android.widget.FrameLayout;
 
 public class MainActivity extends Activity {
@@ -33,6 +34,23 @@ public class MainActivity extends Activity {
                 FrameLayout.LayoutParams.MATCH_PARENT,
                 FrameLayout.LayoutParams.MATCH_PARENT));
         setContentView(root);
+
+        webView.addJavascriptInterface(new Object() {
+            @JavascriptInterface public void shareText(String text) {
+                runOnUiThread(() -> {
+                    Intent send = new Intent(Intent.ACTION_SEND);
+                    send.setType("text/plain");
+                    send.putExtra(Intent.EXTRA_TEXT, text == null ? "" : text);
+                    startActivity(Intent.createChooser(send, "مشاركة المنتج"));
+                });
+            }
+            @JavascriptInterface public void openUrl(String url) {
+                runOnUiThread(() -> {
+                    try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url))); }
+                    catch (Exception ignored) { }
+                });
+            }
+        }, "AndroidBridge");
 
         WebSettings settings = webView.getSettings();
         settings.setJavaScriptEnabled(true);

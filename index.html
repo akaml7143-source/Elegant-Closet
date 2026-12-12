@@ -116,6 +116,7 @@ button{font-family:inherit}
 <div class="brand-box"><div class="brand-title">خزانة الأناقة</div><div class="brand-sub">بوتيك أبيض • تشكيلة مختارة</div></div>
 <div class="header-actions">
 <button class="btn-add-item" onclick="openUploadModal()">+ إضافة قطعة</button>
+<button class="btn-icon" onclick="openSettingsModal()" title="إعدادات المتجر">⚙️</button>
 <button class="btn-icon" onclick="toggleCurrency()" title="تبديل العملة" id="currencyBtn">د.ع</button>
 <button class="btn-icon" onclick="openCartModal()" title="سلة المشتريات">🛍️<span class="badge-count" id="cartBadge">0</span></button>
 </div>
@@ -167,7 +168,7 @@ button{font-family:inherit}
 <p id="detailDesc" style="font-size:12px;color:var(--text-secondary);line-height:1.5;margin-bottom:10px"></p>
 <div class="option-group"><span class="option-label">اختر المقاس:</span><div class="chips-wrap" id="detailSizes"></div></div>
 <div class="option-group"><span class="option-label">اختر اللون:</span><div class="chips-wrap" id="detailColors"></div></div>
-<div style="display:flex;gap:8px;margin-top:14px"><button class="btn-primary" style="flex:1" onclick="addCurrentToCart()">إضافة إلى السلة</button><button class="btn-outline" id="deleteCustomBtn" style="display:none;color:#B91C1C;border-color:#FECACA" onclick="deleteCurrentCustomProduct()">حذف القطعة</button></div>
+<div style="display:flex;gap:8px;margin-top:14px"><button class="btn-outline" style="flex:1" onclick="shareCurrentProduct()">مشاركة المنتج</button><button class="btn-primary" style="flex:1" onclick="addCurrentToCart()">إضافة إلى السلة</button><button class="btn-outline" style="flex:1" onclick="contactBoutiqueWhatsApp()">واتساب</button><button class="btn-outline" id="deleteCustomBtn" style="display:none;color:#B91C1C;border-color:#FECACA" onclick="deleteCurrentCustomProduct()">حذف القطعة</button></div>
 </div></div>
 
 <div class="modal-overlay" id="uploadModal" onclick="closeModalOnBackdrop(event,'uploadModal')">
@@ -234,6 +235,14 @@ button{font-family:inherit}
 <div class="checkout-field"><label for="buyerNotes">ملاحظات (اختياري)</label><input id="buyerNotes" class="form-control" maxlength="150" placeholder="وقت مناسب للتواصل أو تفاصيل إضافية"></div>
 <div style="background:var(--bg-primary);border:1px solid var(--border-color);border-radius:12px;padding:10px;font-size:11px;margin:8px 0">قيمة القطع: <strong id="checkoutItemsTotal">0 د.ع</strong><div style="color:var(--text-secondary);margin-top:3px">أجور التوصيل تُحدد عند التواصل، ولا يوجد دفع إلكتروني حالياً.</div></div><button class="btn-primary" style="width:100%" onclick="submitOrder()">تأكيد وتسجيل الطلب</button>
 </div></div>
+
+<div class="modal-overlay" id="settingsModal" onclick="closeModalOnBackdrop(event,'settingsModal')"><div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+<div class="sheet-handle"></div><div class="sheet-header"><div class="sheet-title" id="settingsTitle">إعدادات المتجر</div><button class="close-btn" onclick="closeModal('settingsModal')">✕</button></div>
+<div class="form-field"><label for="boutiqueWhatsApp">رقم واتساب البوتيك</label><input id="boutiqueWhatsApp" class="form-control" type="tel" inputmode="tel" maxlength="20" placeholder="9647xxxxxxxxx"></div>
+<p style="font-size:10.5px;color:var(--text-secondary);line-height:1.7;margin-bottom:10px">اكتب الرقم مع رمز الدولة، من دون علامة + أو مسافات. مثال: 9647xxxxxxxxx. يمكنك إضافته أو تغييره لاحقاً من هنا.</p>
+<button class="btn-primary" style="width:100%" onclick="saveBoutiqueSettings()">حفظ الإعدادات</button>
+</div></div>
+
 <div class="modal-overlay" id="ordersModal" onclick="closeModalOnBackdrop(event,'ordersModal')"><div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="ordersTitle">
 <div class="sheet-handle"></div><div class="sheet-header"><div class="sheet-title" id="ordersTitle">طلباتي ومتابعة التوصيل</div><button class="close-btn" onclick="closeModal('ordersModal')">✕</button></div><div id="ordersList"></div>
 <p style="font-size:10px;color:var(--text-secondary);margin-top:8px">الطلبات محفوظة على هذا الجهاز كتجربة أولية. لن تصل إلى متجر فعلي قبل ربط قاعدة بيانات وخدمة طلبات.</p>
@@ -449,6 +458,36 @@ function closeModal(id){document.getElementById(id).classList.remove('open');}
 function closeModalOnBackdrop(event,id){if(event.target.id===id)closeModal(id);}
 document.addEventListener('keydown',function(event){if(event.key==='Escape')document.querySelectorAll('.modal-overlay.open').forEach(function(el){el.classList.remove('open');});});
 renderRail();updateCartUI();
+
+
+let boutiqueWhatsApp=readStore('boutique_whatsapp_number','');
+function openSettingsModal(){document.getElementById('boutiqueWhatsApp').value=boutiqueWhatsApp;document.getElementById('settingsModal').classList.add('open');}
+function saveBoutiqueSettings(){
+ let phone=document.getElementById('boutiqueWhatsApp').value.replace(/[^0-9]/g,'');
+ if(phone && (phone.length<10 || phone.length>15)){showToast('تحقق من رقم واتساب ورمز الدولة');return;}
+ boutiqueWhatsApp=phone;
+ if(!store('boutique_whatsapp_number',boutiqueWhatsApp))return;
+ closeModal('settingsModal');showToast(phone?'تم حفظ رقم واتساب':'تم حفظ الإعدادات');
+}
+function currentProductShareText(){
+ if(!selectedProduct)return '';
+ return 'شاهد هذه القطعة من خزانة الأناقة: '+selectedProduct.name+'\nالسعر: '+formatPrice(selectedProduct.priceIQD,selectedProduct.priceUSD)+'\n'+(selectedProduct.desc||'');
+}
+function shareCurrentProduct(){
+ if(!selectedProduct)return;
+ const message=currentProductShareText();
+ if(window.AndroidBridge && AndroidBridge.shareText){AndroidBridge.shareText(message);return;}
+ if(navigator.share){navigator.share({title:selectedProduct.name,text:message}).catch(function(){});}
+ else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(message).then(function(){showToast('تم نسخ تفاصيل المنتج للمشاركة');}).catch(function(){showToast('تعذرت المشاركة على هذا الجهاز');});}
+ else showToast('المشاركة غير مدعومة على هذا الجهاز');
+}
+function contactBoutiqueWhatsApp(){
+ if(!boutiqueWhatsApp){showToast('أضف رقم واتساب من إعدادات المتجر أولاً');openSettingsModal();return;}
+ const message='السلام عليكم، أود الاستفسار عن: '+(selectedProduct?selectedProduct.name:'منتجات خزانة الأناقة');
+ const url='https://wa.me/'+boutiqueWhatsApp+'?text='+encodeURIComponent(message);
+ if(window.AndroidBridge&&AndroidBridge.openUrl){AndroidBridge.openUrl(url);return;}
+ window.open(url,'_blank');
+}
 
 function openFavoritesModal(){renderFavorites();document.getElementById('favoritesModal').classList.add('open');}
 function renderFavorites(){
