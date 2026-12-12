@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#FAF8F5">
+<title>خزانة الأناقة | بوتيك أبيض</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* نظام التصميم المقفول: لا تغيّر الألوان والخطوط والتخطيط الأساسي */
+:root{
+--bg-primary:#FAF8F5!important;--bg-secondary:#FFFFFF!important;--bg-card:#FFFFFF!important;--bg-muted:#F3EFEA!important;
+--text-primary:#1A1816!important;--text-secondary:#6E685F!important;--accent:#1A1816!important;--accent-gold:#B08D57!important;
+--accent-soft:rgba(176,141,87,.12)!important;--border-color:#E8E2D9!important;
+--rail-bar:linear-gradient(180deg,#D5CEC2 0%,#9E9587 50%,#7C7365 100%)!important;
+--shadow-sm:0 4px 14px rgba(26,24,22,.04)!important;--shadow-md:0 12px 30px rgba(26,24,22,.08)!important;
+--radius-lg:22px!important;--radius-md:16px!important;--radius-sm:12px!important
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Cairo',sans-serif;-webkit-tap-highlight-color:transparent;user-select:none}
+input,textarea,select{user-select:text}
+html,body{width:100%;height:100%;height:100dvh;overflow:hidden;background:#EAE5DD;color:var(--text-primary);display:flex;justify-content:center;align-items:center}
+button{font-family:inherit}
+.app-shell{width:100%;max-width:440px;height:100%;height:100dvh;max-height:920px;background:var(--bg-primary);display:flex;flex-direction:column;position:relative;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.14)}
+@media(min-width:480px){.app-shell{height:94dvh;border-radius:32px;border:1px solid var(--border-color)}}
+.app-header{padding:14px 16px 10px;background:var(--bg-secondary);border-bottom:1px solid var(--border-color);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-shrink:0;z-index:10}
+.brand-box{display:flex;flex-direction:column}.brand-title{font-size:17px;font-weight:800;letter-spacing:-.2px;line-height:1.2}.brand-sub{font-size:11px;color:var(--accent-gold);font-weight:700}
+.header-actions{display:flex;align-items:center;gap:6px}.btn-add-item{background:var(--accent);color:white;border:0;border-radius:999px;padding:7px 12px;font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:4px;cursor:pointer;box-shadow:var(--shadow-sm);white-space:nowrap}
+.btn-icon{width:36px;height:36px;border-radius:50%;border:1px solid var(--border-color);background:var(--bg-primary);color:var(--text-primary);display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;cursor:pointer;position:relative;flex-shrink:0}
+.badge-count{position:absolute;top:-4px;left:-4px;background:var(--accent-gold);color:white;font-size:10px;font-weight:800;min-width:17px;height:17px;border-radius:999px;display:flex;align-items:center;justify-content:center;padding:0 4px}
+.filter-zone{padding:10px 16px 6px;background:var(--bg-primary);flex-shrink:0}.search-box{position:relative;margin-bottom:8px}
+.search-input{width:100%;height:38px;background:white;border:1px solid var(--border-color);border-radius:999px;padding:0 36px 0 14px;font-size:12.5px;color:var(--text-primary);outline:none}
+.search-icon{position:absolute;right:13px;top:50%;transform:translateY(-50%);font-size:13px;color:var(--text-secondary);pointer-events:none}
+.categories-row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.categories-row::-webkit-scrollbar{display:none}
+.cat-pill{padding:5px 12px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap;border:1px solid var(--border-color);background:white;color:var(--text-secondary);cursor:pointer;flex-shrink:0}
+.cat-pill.active{background:var(--accent);color:white;border-color:var(--accent)}
+.wardrobe-stage{flex:1;display:flex;flex-direction:column;justify-content:center;position:relative;padding:6px 0 8px;min-height:0}
+.rail-header-info{display:flex;justify-content:space-between;align-items:center;padding:0 18px 8px;font-size:11.5px;color:var(--text-secondary);font-weight:600}
+.rail-container{position:relative;width:100%;flex:1;display:flex;align-items:center;min-height:0}
+.metal-rail{position:absolute;top:22px;left:14px;right:14px;height:7px;background:var(--rail-bar);border-radius:999px;box-shadow:0 3px 8px rgba(0,0,0,.12);z-index:1}
+.metal-rail:before,.metal-rail:after{content:'';position:absolute;top:-4px;width:14px;height:14px;border-radius:50%;background:#7C7365;border:2px solid white}
+.metal-rail:before{right:-2px}.metal-rail:after{left:-2px}
+.hangers-track{display:flex;align-items:flex-start;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 24px 10px;width:100%;height:100%;scrollbar-width:none;z-index:2}
+.hangers-track::-webkit-scrollbar{display:none}
+.hanger-card{flex:0 0 205px;height:100%;max-height:365px;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;position:relative;cursor:pointer}
+.hook-stem{width:3px;height:22px;background:linear-gradient(180deg,#7C7365,#B8B0A4);border-radius:2px;margin-bottom:-2px;z-index:2}
+.hanger-shoulder{width:72px;height:11px;border-top:3px solid #9E9587;border-radius:50% 50% 0 0;margin-bottom:-4px;z-index:2}
+.garment-body{width:100%;flex:1;background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-lg);padding:10px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:var(--shadow-md);position:relative;overflow:hidden}
+.garment-img-wrap{width:100%;flex:1;min-height:130px;border-radius:var(--radius-md);background:var(--bg-muted);overflow:hidden;position:relative}
+.garment-img-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+.user-badge{position:absolute;top:8px;right:8px;background:rgba(26,24,22,.85);color:white;font-size:9.5px;font-weight:700;padding:3px 8px;border-radius:999px}
+.fav-mini-btn{position:absolute;top:8px;left:8px;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.92);border:1px solid var(--border-color);display:flex;align-items:center;justify-content:center;font-size:13px;cursor:pointer}
+.garment-meta{padding-top:8px;text-align:right}.garment-cat-tag{font-size:10px;color:var(--accent-gold);font-weight:700}
+.garment-name{font-size:13.5px;font-weight:800;color:var(--text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:2px 0 4px}
+.garment-bottom-row{display:flex;align-items:center;justify-content:space-between}.garment-price{font-size:13px;font-weight:800}
+.quick-view-pill{font-size:10.5px;font-weight:700;background:var(--bg-muted);color:var(--text-primary);padding:3px 9px;border-radius:999px}
+.bottom-dock{padding:10px 16px 14px;background:white;border-top:1px solid var(--border-color);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-shrink:0}
+.dock-summary{display:flex;flex-direction:column}.dock-label{font-size:10.5px;color:var(--text-secondary);font-weight:600}.dock-value{font-size:14px;font-weight:800}
+.dock-actions{display:flex;gap:8px}.btn-primary{background:var(--accent);color:white;border:0;border-radius:14px;padding:10px 16px;font-size:12.5px;font-weight:700;cursor:pointer}
+.btn-outline{background:var(--bg-primary);color:var(--text-primary);border:1px solid var(--border-color);border-radius:14px;padding:10px 12px;font-size:12px;font-weight:700;cursor:pointer}
+.modal-overlay{position:absolute;inset:0;background:rgba(26,24,22,.48);backdrop-filter:blur(4px);display:none;align-items:flex-end;justify-content:center;z-index:50}
+.modal-overlay.open{display:flex}.modal-sheet{width:100%;max-height:88dvh;background:white;border-radius:26px 26px 0 0;padding:16px 18px 22px;overflow-y:auto;box-shadow:0 -10px 30px rgba(0,0,0,.14)}
+.sheet-handle{width:42px;height:4px;background:var(--border-color);border-radius:999px;margin:0 auto 12px}
+.sheet-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.sheet-title{font-size:16px;font-weight:800}
+.close-btn{width:30px;height:30px;border-radius:50%;border:1px solid var(--border-color);background:var(--bg-primary);font-size:14px;cursor:pointer}
+.detail-hero{width:100%;height:210px;border-radius:var(--radius-md);background:var(--bg-muted);overflow:hidden;margin-bottom:12px}
+.detail-hero img{width:100%;height:100%;object-fit:cover}
+.option-group{margin:10px 0}.option-label{font-size:12px;font-weight:700;margin-bottom:6px;display:block;color:var(--text-secondary)}
+.chips-wrap{display:flex;flex-wrap:wrap;gap:6px}.size-chip{min-width:38px;height:34px;padding:0 10px;border-radius:10px;border:1px solid var(--border-color);background:var(--bg-primary);font-size:12px;font-weight:700;cursor:pointer}
+.size-chip.selected{background:var(--accent);color:white;border-color:var(--accent)}
+.color-dot{width:28px;height:28px;border-radius:50%;border:2px solid white;box-shadow:0 0 0 1px var(--border-color);cursor:pointer}
+.color-dot.selected{box-shadow:0 0 0 2px var(--accent)}
+.form-field{margin-bottom:10px}.form-field label{display:block;font-size:11.5px;font-weight:700;margin-bottom:4px;color:var(--text-secondary)}
+.form-control{width:100%;height:38px;border-radius:12px;border:1px solid var(--border-color);background:var(--bg-primary);padding:0 12px;font-size:12.5px;color:var(--text-primary);outline:none;min-width:0}
+.upload-dropzone{border:1.5px dashed var(--accent-gold);background:var(--accent-soft);border-radius:16px;padding:14px;text-align:center;cursor:pointer;margin-bottom:10px}
+.upload-preview{width:90px;height:90px;border-radius:12px;object-fit:cover;margin:8px auto 0;display:none;border:1px solid var(--border-color)}
+.cart-item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border-color)}
+.cart-item img{width:54px;height:62px;border-radius:10px;object-fit:cover;background:var(--bg-muted)}
+.cart-item-info{flex:1;min-width:0}.qty-controls{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.qty-btn{width:26px;height:26px;border-radius:8px;border:1px solid var(--border-color);background:var(--bg-primary);font-weight:800;cursor:pointer}
+.toast-msg{position:absolute;top:66px;left:50%;transform:translateX(-50%);background:var(--accent);color:white;padding:7px 14px;border-radius:999px;font-size:11.5px;font-weight:700;z-index:90;opacity:0;pointer-events:none;transition:opacity .2s;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis}
+.toast-msg.show{opacity:1}
+@media(max-height:700px){.app-header{padding-top:9px;padding-bottom:7px}.filter-zone{padding-top:7px}.hanger-card{max-height:310px}.garment-img-wrap{min-height:110px}.bottom-dock{padding-top:7px;padding-bottom:8px}.wardrobe-stage{padding-top:3px;padding-bottom:4px}}
+@media(max-width:360px){.brand-title{font-size:15px}.brand-sub{font-size:10px}.btn-add-item{padding:6px 8px;font-size:11px}.header-actions{gap:4px}.btn-icon{width:33px;height:33px}.hanger-card{flex-basis:190px}.dock-actions{gap:5px}.btn-primary{padding:9px 11px}.btn-outline{padding:9px 8px}}
+</style>
+</head>
+<body>
+<div class="app-shell" id="appShell">
+<div class="toast-msg" id="toastMsg" role="status" aria-live="polite"></div>
+<header class="app-header">
+<div class="brand-box"><div class="brand-title">خزانة الأناقة</div><div class="brand-sub">بوتيك أبيض • تشكيلة مختارة</div></div>
+<div class="header-actions">
+<button class="btn-add-item" onclick="openUploadModal()">+ إضافة قطعة</button>
+<button class="btn-icon" onclick="toggleCurrency()" title="تبديل العملة" id="currencyBtn">د.ع</button>
+<button class="btn-icon" onclick="openCartModal()" title="سلة المشتريات">🛍️<span class="badge-count" id="cartBadge">0</span></button>
+</div>
+</header>
+<section class="filter-zone">
+<div class="search-box"><span class="search-icon">🔍</span><input type="search" class="search-input" id="searchInput" placeholder="ابحث عن قميص، هودي، حذاء، بدلة..." oninput="renderRail()"></div>
+<div class="categories-row" id="categoriesRow">
+<button class="cat-pill active" data-cat="all" onclick="selectCategory('all',this)">الكل</button>
+<button class="cat-pill" data-cat="shirts" onclick="selectCategory('shirts',this)">قمصان وتيشيرت</button>
+<button class="cat-pill" data-cat="hoodies" onclick="selectCategory('hoodies',this)">هوديز وسترات</button>
+<button class="cat-pill" data-cat="pants" onclick="selectCategory('pants',this)">بناطيل</button>
+<button class="cat-pill" data-cat="formal" onclick="selectCategory('formal',this)">بدلات رسمية</button>
+<button class="cat-pill" data-cat="shoes" onclick="selectCategory('shoes',this)">أحذية</button>
+<button class="cat-pill" data-cat="accessories" onclick="selectCategory('accessories',this)">إكسسوارات</button>
+</div>
+</section>
+<main class="wardrobe-stage">
+<div class="rail-header-info"><span id="itemsCounter">عدد القطع: 0</span><span>اسحب العلاقة أفقياً ← →</span></div>
+<div class="rail-container"><div class="metal-rail"></div><div class="hangers-track" id="hangersTrack"></div></div>
+</main>
+<footer class="bottom-dock">
+<div class="dock-summary"><span class="dock-label">إجمالي حقيبة التسوق</span><span class="dock-value" id="dockTotal">0 د.ع</span></div>
+<div class="dock-actions"><button class="btn-outline" onclick="openUploadModal()">رفع صورة</button><button class="btn-primary" onclick="openCartModal()">عرض السلة</button></div>
+</footer>
+
+<div class="modal-overlay" id="detailModal" onclick="closeModalOnBackdrop(event,'detailModal')">
+<div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+<div class="sheet-handle"></div><div class="sheet-header"><div class="sheet-title" id="detailTitle">تفاصيل القطعة</div><button class="close-btn" onclick="closeModal('detailModal')">✕</button></div>
+<div class="detail-hero"><img id="detailImg" src="" alt="صورة القطعة"></div>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><span id="detailCat" style="font-size:11.5px;font-weight:700;color:var(--accent-gold)"></span><span id="detailPrice" style="font-size:16px;font-weight:800"></span></div>
+<p id="detailDesc" style="font-size:12px;color:var(--text-secondary);line-height:1.5;margin-bottom:10px"></p>
+<div class="option-group"><span class="option-label">اختر المقاس:</span><div class="chips-wrap" id="detailSizes"></div></div>
+<div class="option-group"><span class="option-label">اختر اللون:</span><div class="chips-wrap" id="detailColors"></div></div>
+<div style="display:flex;gap:8px;margin-top:14px"><button class="btn-primary" style="flex:1" onclick="addCurrentToCart()">إضافة إلى السلة</button><button class="btn-outline" id="deleteCustomBtn" style="display:none;color:#B91C1C;border-color:#FECACA" onclick="deleteCurrentCustomProduct()">حذف القطعة</button></div>
+</div></div>
+
+<div class="modal-overlay" id="uploadModal" onclick="closeModalOnBackdrop(event,'uploadModal')">
+<div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="uploadTitle">
+<div class="sheet-handle"></div><div class="sheet-header"><div class="sheet-title" id="uploadTitle">إضافة قطعة من هاتفك</div><button class="close-btn" onclick="closeModal('uploadModal')">✕</button></div>
+<div class="upload-dropzone" onclick="document.getElementById('fileInput').click()">
+<div style="font-size:22px">📸</div><div style="font-size:12.5px;font-weight:700">اضغط لاختيار صورة من المعرض</div><div style="font-size:10.5px;color:var(--text-secondary)">يتم تصغير الصورة وضغطها وحفظها داخل التطبيق</div>
+<input type="file" id="fileInput" accept="image/*" style="display:none" onchange="handleImageFile(event)">
+<img id="uploadPreview" class="upload-preview" alt="معاينة الصورة">
+</div>
+<div class="form-field"><label for="newItemName">اسم القطعة (ملابس أو حذاء)</label><input type="text" id="newItemName" class="form-control" placeholder="مثال: قميص كتان أبيض فاخر" maxlength="70"></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+<div class="form-field"><label for="newItemCat">القسم</label><select id="newItemCat" class="form-control"><option value="shirts">قمصان وتيشيرت</option><option value="hoodies">هوديز وسترات</option><option value="pants">بناطيل</option><option value="formal">بدلات رسمية</option><option value="shoes">أحذية</option><option value="accessories">إكسسوارات</option></select></div>
+<div class="form-field"><label for="newItemPriceIQD">السعر (دينار عراقي)</label><input type="number" id="newItemPriceIQD" class="form-control" placeholder="35000" min="1" max="999999999" inputmode="numeric"></div>
+</div>
+<div class="form-field"><label for="newItemDesc">وصف مختصر (اختياري)</label><input type="text" id="newItemDesc" class="form-control" placeholder="خامة قطنية عالية الجودة" maxlength="180"></div>
+<button class="btn-primary" style="width:100%;margin-top:6px" onclick="saveNewProduct()">حفظ وعرض على العلاقة</button>
+</div></div>
+
+<div class="modal-overlay" id="cartModal" onclick="closeModalOnBackdrop(event,'cartModal')">
+<div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+<div class="sheet-handle"></div><div class="sheet-header"><div class="sheet-title" id="cartTitle">سلة المشتريات</div><button class="close-btn" onclick="closeModal('cartModal')">✕</button></div>
+<div id="cartItemsList" style="max-height:240px;overflow-y:auto"></div>
+<div style="display:flex;gap:6px;margin:12px 0"><input type="text" id="promoInput" class="form-control" placeholder="كود الخصم (جرب: VIP10)" autocomplete="off"><button class="btn-outline" onclick="applyPromo()">تطبيق</button></div>
+<div style="background:var(--bg-primary);padding:10px 12px;border-radius:14px;border:1px solid var(--border-color);font-size:12.5px">
+<div style="display:flex;justify-content:space-between;margin-bottom:4px"><span>المجموع الفرعي:</span><strong id="cartSubtotal">0 د.ع</strong></div>
+<div style="display:flex;justify-content:space-between;margin-bottom:4px;color:var(--accent-gold)"><span>الخصم:</span><strong id="cartDiscount">0 د.ع</strong></div>
+<div style="display:flex;justify-content:space-between;font-size:14px;padding-top:4px;border-top:1px dashed var(--border-color)"><span>الإجمالي النهائي:</span><strong id="cartFinalTotal">0 د.ع</strong></div>
+</div>
+<button class="btn-primary" style="width:100%;margin-top:12px" onclick="checkoutOrder()">إتمام الطلب الآن</button>
+<p style="font-size:10px;color:var(--text-secondary);text-align:center;margin-top:8px">نسخة تجريبية محلية؛ لا يتم إرسال طلب أو دفع إلكتروني.</p>
+</div></div>
+</div>
+
+<script>
+'use strict';
+const CATEGORY_NAMES={shirts:'قمصان وتيشيرت',hoodies:'هوديز وسترات',pants:'بناطيل',formal:'بدلات رسمية',shoes:'أحذية',accessories:'إكسسوارات'};
+const DEFAULT_PRODUCTS=[
+{id:'p1',name:'قميص كتان أبيض كلاسيكي',category:'shirts',priceIQD:35000,priceUSD:24,sizes:['S','M','L','XL'],colors:['#FFFFFF','#E8DFD1','#1A1816'],desc:'قميص كتان طبيعي بقصة مريحة وأنيقة يناسب الإطلالات اليومية والرسمية.',img:'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=600&q=80',isCustom:false},
+{id:'p2',name:'هودي قطني ثقيل بيج',category:'hoodies',priceIQD:45000,priceUSD:30,sizes:['M','L','XL','XXL'],colors:['#D6C7B2','#2B2B2B','#6B7280'],desc:'هودي شتوي ناعم من الداخل بخامة قطنية عالية الكثافة.',img:'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=600&q=80',isCustom:false},
+{id:'p3',name:'حذاء رياضي أبيض جلد',category:'shoes',priceIQD:65000,priceUSD:44,sizes:['40','41','42','43','44','45'],colors:['#FFFFFF','#1A1816'],desc:'حذاء جلدي مريح بنعل مرن وتصميم عصري نظيف.',img:'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=600&q=80',isCustom:false},
+{id:'p4',name:'بنطال قماش بقصة مستقيمة',category:'pants',priceIQD:40000,priceUSD:27,sizes:['30','32','34','36'],colors:['#C8B9A6','#1F2937','#111827'],desc:'بنطال عملي بقماش مرن مقاوم للتجعد.',img:'https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=600&q=80',isCustom:false},
+{id:'p5',name:'بليزر رسمي رمادي فحمي',category:'formal',priceIQD:95000,priceUSD:65,sizes:['48','50','52','54'],colors:['#374151','#1A1816'],desc:'سترة رسمية مفصلة بدقة للمناسبات والاجتماعات.',img:'https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=600&q=80',isCustom:false},
+{id:'p6',name:'ساعة يد كلاسيكية بسوار جلدي',category:'accessories',priceIQD:55000,priceUSD:38,sizes:['مقاس موحد'],colors:['#8B5A2B','#1A1816'],desc:'ساعة أنيقة بميناء أبيض بسيط وإطار معدني.',img:'https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=600&q=80',isCustom:false}
+];
+function readStore(key,fallback){try{const value=JSON.parse(localStorage.getItem(key)||'null');return value===null?fallback:value;}catch(e){return fallback;}}
+let customProducts=readStore('boutique_custom_products',[]);
+let cart=readStore('boutique_cart',[]);
+let favorites=readStore('boutique_favs',[]);
+if(!Array.isArray(customProducts))customProducts=[];
+if(!Array.isArray(cart))cart=[];
+if(!Array.isArray(favorites))favorites=[];
+let currency='IQD',activeCategory='all',selectedProduct=null,selectedSize='',selectedColor='',discountRate=0,uploadedImageBase64='';
+function getAllProducts(){return customProducts.concat(DEFAULT_PRODUCTS);}
+function esc(value){return String(value==null?'':value).replace(/[&<>"']/g,function(ch){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch];});}
+function formatPrice(iqd,usd){return currency==='IQD'?Number(iqd||0).toLocaleString('en-US')+' د.ع':'$'+Number(usd||0).toFixed(0);}
+function showToast(message){const el=document.getElementById('toastMsg');el.textContent=message;el.classList.add('show');clearTimeout(window._toastTimer);window._toastTimer=setTimeout(function(){el.classList.remove('show');},2300);}
+function store(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true;}catch(e){showToast('مساحة التخزين ممتلئة؛ احذف بعض الصور وحاول مجدداً');return false;}}
+function toggleCurrency(){currency=currency==='IQD'?'USD':'IQD';document.getElementById('currencyBtn').textContent=currency==='IQD'?'د.ع':'$';renderRail();updateCartUI();}
+function selectCategory(cat,btn){activeCategory=cat;document.querySelectorAll('.cat-pill').forEach(function(p){p.classList.remove('active');});btn.classList.add('active');renderRail();}
+function renderRail(){
+const query=document.getElementById('searchInput').value.trim().toLowerCase();
+const list=getAllProducts().filter(function(item){const matchCat=activeCategory==='all'||item.category===activeCategory;const matchQuery=!query||item.name.toLowerCase().includes(query)||(item.desc&&item.desc.toLowerCase().includes(query));return matchCat&&matchQuery;});
+document.getElementById('itemsCounter').textContent='عدد القطع: '+list.length;
+const track=document.getElementById('hangersTrack');
+if(!list.length){track.innerHTML='<div style="width:100%;text-align:center;padding-top:80px;color:var(--text-secondary);font-size:13px">لا توجد قطع مطابقة لبحثك حالياً</div>';return;}
+track.innerHTML=list.map(function(item){
+const isFav=favorites.includes(item.id);
+return '<article class="hanger-card" onclick="openDetailModal(\\''+esc(item.id)+'\\')"><div class="hook-stem"></div><div class="hanger-shoulder"></div><div class="garment-body"><div class="garment-img-wrap"><img src="'+esc(item.img)+'" alt="'+esc(item.name)+'" loading="lazy">'+(item.isCustom?'<span class="user-badge">مضاف بواسطتك</span>':'')+'<button class="fav-mini-btn" aria-label="إضافة للمفضلة" onclick="toggleFavorite(event,\\''+esc(item.id)+'\\')">'+(isFav?'❤️':'🤍')+'</button></div><div class="garment-meta"><div class="garment-cat-tag">'+esc(CATEGORY_NAMES[item.category]||'أزياء')+'</div><div class="garment-name">'+esc(item.name)+'</div><div class="garment-bottom-row"><span class="garment-price">'+formatPrice(item.priceIQD,item.priceUSD)+'</span><span class="quick-view-pill">معاينة</span></div></div></div></article>';
+}).join('');
+}
+function toggleFavorite(event,id){event.stopPropagation();if(favorites.includes(id)){favorites=favorites.filter(function(x){return x!==id;});showToast('تمت الإزالة من المفضلة');}else{favorites.push(id);showToast('تمت الإضافة إلى المفضلة');}store('boutique_favs',favorites);renderRail();}
+function openDetailModal(id){
+const item=getAllProducts().find(function(p){return p.id===id;});if(!item)return;
+selectedProduct=item;selectedSize=item.sizes[0]||'';selectedColor=item.colors[0]||'#FFFFFF';
+document.getElementById('detailTitle').textContent=item.name;document.getElementById('detailImg').src=item.img;document.getElementById('detailCat').textContent=CATEGORY_NAMES[item.category]||'';document.getElementById('detailPrice').textContent=formatPrice(item.priceIQD,item.priceUSD);document.getElementById('detailDesc').textContent=item.desc||'';
+document.getElementById('deleteCustomBtn').style.display=item.isCustom?'inline-block':'none';renderDetailOptions();document.getElementById('detailModal').classList.add('open');
+}
+function renderDetailOptions(){
+if(!selectedProduct)return;
+document.getElementById('detailSizes').innerHTML=selectedProduct.sizes.map(function(size){return '<button class="size-chip '+(size===selectedSize?'selected':'')+'" onclick="selectSize(\\''+esc(size)+'\\')">'+esc(size)+'</button>';}).join('');
+document.getElementById('detailColors').innerHTML=selectedProduct.colors.map(function(color){return '<button class="color-dot '+(color===selectedColor?'selected':'')+'" style="background:'+esc(color)+'" aria-label="اختيار اللون" onclick="selectColor(\\''+esc(color)+'\\')"></button>';}).join('');
+}
+function selectSize(size){selectedSize=size;renderDetailOptions();}
+function selectColor(color){selectedColor=color;renderDetailOptions();}
+function addCurrentToCart(){
+if(!selectedProduct)return;
+const key=selectedProduct.id+'_'+selectedSize+'_'+selectedColor;
+const existing=cart.find(function(c){return c.key===key;});
+if(existing)existing.qty+=1;else cart.push({key:key,id:selectedProduct.id,name:selectedProduct.name,img:selectedProduct.img,priceIQD:selectedProduct.priceIQD,priceUSD:selectedProduct.priceUSD,size:selectedSize,color:selectedColor,qty:1});
+if(!store('boutique_cart',cart)){if(existing)existing.qty-=1;else cart.pop();return;}
+updateCartUI();closeModal('detailModal');showToast('تمت إضافة القطعة إلى السلة');
+}
+function deleteCurrentCustomProduct(){
+if(!selectedProduct||!selectedProduct.isCustom)return;
+const old=customProducts;customProducts=customProducts.filter(function(p){return p.id!==selectedProduct.id;});
+if(!store('boutique_custom_products',customProducts)){customProducts=old;return;}
+cart=cart.filter(function(c){return c.id!==selectedProduct.id;});store('boutique_cart',cart);favorites=favorites.filter(function(id){return id!==selectedProduct.id;});store('boutique_favs',favorites);
+closeModal('detailModal');renderRail();updateCartUI();showToast('تم حذف القطعة المضافة');
+}
+function openUploadModal(){
+uploadedImageBase64='';document.getElementById('fileInput').value='';document.getElementById('uploadPreview').style.display='none';document.getElementById('uploadPreview').src='';
+document.getElementById('newItemName').value='';document.getElementById('newItemPriceIQD').value='';document.getElementById('newItemDesc').value='';
+document.getElementById('uploadModal').classList.add('open');
+}
+function handleImageFile(event){
+const file=event.target.files&&event.target.files[0];if(!file)return;
+if(!file.type||file.type.indexOf('image/')!==0){showToast('يرجى اختيار ملف صورة');return;}
+if(file.size>15*1024*1024){showToast('حجم الصورة كبير جداً؛ اختر صورة أصغر من 15 ميغابايت');return;}
+const reader=new FileReader();
+reader.onerror=function(){showToast('تعذرت قراءة الصورة من الجهاز');};
+reader.onload=function(e){
+const image=new Image();
+image.onerror=function(){showToast('تعذر فتح الصورة المختارة');};
+image.onload=function(){
+const maxW=600,scale=image.width>maxW?maxW/image.width:1;
+const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(image.width*scale));canvas.height=Math.max(1,Math.round(image.height*scale));
+const ctx=canvas.getContext('2d');if(!ctx){showToast('تعذر تجهيز الصورة');return;}
+ctx.fillStyle='#FFFFFF';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(image,0,0,canvas.width,canvas.height);
+try{uploadedImageBase64=canvas.toDataURL('image/jpeg',.78);const preview=document.getElementById('uploadPreview');preview.src=uploadedImageBase64;preview.style.display='block';}catch(err){showToast('تعذر ضغط الصورة');}
+};
+image.src=e.target.result;
+};
+reader.readAsDataURL(file);
+}
+function saveNewProduct(){
+const name=document.getElementById('newItemName').value.trim(),category=document.getElementById('newItemCat').value;
+const priceIQD=Number(document.getElementById('newItemPriceIQD').value),desc=document.getElementById('newItemDesc').value.trim();
+if(!uploadedImageBase64){showToast('يرجى اختيار صورة للقطعة أولاً');return;}
+if(!name||!Number.isSafeInteger(priceIQD)||priceIQD<=0){showToast('يرجى إدخال الاسم والسعر الصحيح');return;}
+const autoSizes=category==='shoes'?['40','41','42','43','44','45']:category==='accessories'?['مقاس موحد']:['S','M','L','XL'];
+const product={id:'custom_'+Date.now(),name:name,category:category,priceIQD:priceIQD,priceUSD:Math.max(1,Math.round(priceIQD/1500)),sizes:autoSizes,colors:['#FFFFFF','#1A1816','#B08D57'],desc:desc||'قطعة مضافة من خزانة الملابس الخاصة بك.',img:uploadedImageBase64,isCustom:true};
+customProducts.unshift(product);
+if(!store('boutique_custom_products',customProducts)){customProducts.shift();return;}
+closeModal('uploadModal');activeCategory='all';document.querySelectorAll('.cat-pill').forEach(function(p){p.classList.toggle('active',p.dataset.cat==='all');});
+document.getElementById('searchInput').value='';renderRail();document.getElementById('hangersTrack').scrollLeft=0;showToast('تمت إضافة القطعة إلى العلاقة بنجاح');
+}
+function updateCartUI(){
+const count=cart.reduce(function(total,item){return total+Math.max(0,Number(item.qty)||0);},0);
+document.getElementById('cartBadge').textContent=count;
+const subIQD=cart.reduce(function(total,item){return total+(Number(item.priceIQD)||0)*(Number(item.qty)||0);},0);
+const subUSD=cart.reduce(function(total,item){return total+(Number(item.priceUSD)||0)*(Number(item.qty)||0);},0);
+const discIQD=Math.round(subIQD*discountRate),discUSD=Math.round(subUSD*discountRate);
+const finalIQD=subIQD-discIQD,finalUSD=subUSD-discUSD;
+document.getElementById('dockTotal').textContent=formatPrice(finalIQD,finalUSD);
+document.getElementById('cartSubtotal').textContent=formatPrice(subIQD,subUSD);
+document.getElementById('cartDiscount').textContent=formatPrice(discIQD,discUSD);
+document.getElementById('cartFinalTotal').textContent=formatPrice(finalIQD,finalUSD);
+const list=document.getElementById('cartItemsList');
+if(!cart.length){list.innerHTML='<div style="text-align:center;padding:24px 0;color:var(--text-secondary);font-size:12.5px">سلة المشتريات فارغة حالياً</div>';return;}
+list.innerHTML=cart.map(function(item,index){return '<div class="cart-item"><img src="'+esc(item.img)+'" alt=""><div class="cart-item-info"><div style="font-size:12.5px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(item.name)+'</div><div style="font-size:11px;color:var(--text-secondary)">المقاس: '+esc(item.size)+'</div><div style="font-size:12px;font-weight:700;color:var(--accent-gold)">'+formatPrice(item.priceIQD*item.qty,item.priceUSD*item.qty)+'</div></div><div class="qty-controls"><button class="qty-btn" aria-label="تقليل الكمية" onclick="changeQty('+index+',-1)">-</button><span style="font-size:12px;font-weight:700;min-width:16px;text-align:center">'+item.qty+'</span><button class="qty-btn" aria-label="زيادة الكمية" onclick="changeQty('+index+',1)">+</button></div></div>';}).join('');
+}
+function changeQty(index,delta){
+if(!cart[index])return;cart[index].qty+=delta;if(cart[index].qty<=0)cart.splice(index,1);
+if(store('boutique_cart',cart))updateCartUI();
+}
+function applyPromo(){
+const code=document.getElementById('promoInput').value.trim().toUpperCase();
+if(code==='VIP10'){discountRate=.10;showToast('تم تفعيل خصم 10% بنجاح');}
+else{discountRate=0;showToast('كود الخصم غير صالح');}
+updateCartUI();
+}
+function checkoutOrder(){
+if(!cart.length){showToast('أضف قطعاً إلى السلة أولاً');return;}
+cart=[];discountRate=0;store('boutique_cart',cart);document.getElementById('promoInput').value='';updateCartUI();closeModal('cartModal');
+showToast('تم تسجيل الطلب تجريبياً على هذا الجهاز');
+}
+function openCartModal(){updateCartUI();document.getElementById('cartModal').classList.add('open');}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+function closeModalOnBackdrop(event,id){if(event.target.id===id)closeModal(id);}
+document.addEventListener('keydown',function(event){if(event.key==='Escape')document.querySelectorAll('.modal-overlay.open').forEach(function(el){el.classList.remove('open');});});
+renderRail();updateCartUI();
+</script>
+</body>
+</html>
