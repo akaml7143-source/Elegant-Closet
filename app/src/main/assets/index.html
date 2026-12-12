@@ -72,12 +72,28 @@ button{font-family:inherit}
 .view-switch button.active{background:var(--accent);color:white}
 .detail-color-caption{font-size:11px;color:var(--accent-gold);font-weight:800;margin:3px 0 8px}
 .detail-photo-hint{font-size:10.5px;color:var(--text-secondary);line-height:1.5;margin:6px 0}
-.detail-variant-tools{display:flex;gap:7px;margin:6px 0 10px}
-.detail-variant-tools button{flex:1;padding:8px 5px;font-size:10.5px}
 .upload-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
 .upload-dropzone.compact{padding:10px 6px;margin:0}
 .upload-dropzone.compact div:nth-child(2){font-size:11px!important}
-@media(max-width:360px){.detail-variant-tools{flex-direction:column}.upload-row{gap:6px}}
+.variant-builder{border:1px solid var(--border-color);background:var(--bg-primary);border-radius:15px;padding:11px;margin:10px 0 13px}
+.variant-builder-title{font-size:12.5px;font-weight:800;margin-bottom:4px}
+.variant-builder-note{font-size:10.5px;line-height:1.6;color:var(--text-secondary);margin-bottom:9px}
+.variant-editor-fields{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.variant-color-control{display:flex;align-items:center;gap:8px;height:38px}
+.variant-color-control input{width:46px;height:36px;border:1px solid var(--border-color);border-radius:9px;padding:3px;background:white}
+.variant-color-control span{font-size:11px;font-weight:700;direction:ltr}
+.variant-add-btn{width:100%;margin:2px 0 9px;padding:9px}
+.variant-added-list{display:grid;gap:7px}
+.variant-added-card{border:1px solid var(--border-color);border-radius:12px;padding:8px;background:var(--bg-card)}
+.variant-added-head{display:flex;align-items:center;gap:7px;min-width:0}
+.variant-added-swatch{width:22px;height:22px;border-radius:50%;border:1px solid #aaa;flex-shrink:0}
+.variant-added-name{font-size:11.5px;font-weight:800;flex:1;min-width:0}
+.variant-added-status{font-size:9.5px;color:var(--text-secondary)}
+.variant-remove-btn{border:1px solid var(--border-color);background:var(--bg-primary);border-radius:8px;padding:5px 8px;font-size:10px}
+.variant-mini-images{display:flex;gap:7px;margin-top:7px}
+.variant-mini-images img{width:43px;height:43px;object-fit:cover;border-radius:8px;border:1px solid var(--border-color)}
+.variant-mini-empty{width:43px;height:43px;border:1px dashed var(--border-color);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--text-secondary)}
+@media(max-width:360px){.upload-row{gap:6px}.variant-editor-fields{grid-template-columns:1fr}.variant-builder{padding:9px}}
 .option-group{margin:10px 0}.option-label{font-size:12px;font-weight:700;margin-bottom:6px;display:block;color:var(--text-secondary)}
 .chips-wrap{display:flex;flex-wrap:wrap;gap:6px}.size-chip{min-width:38px;height:34px;padding:0 10px;border-radius:10px;border:1px solid var(--border-color);background:var(--bg-primary);font-size:12px;font-weight:700;cursor:pointer}
 .size-chip.selected{background:var(--accent);color:white;border-color:var(--accent)}
@@ -158,12 +174,6 @@ button{font-family:inherit}
 </div>
 <div class="detail-color-caption" id="detailColorCaption"></div>
 <div class="detail-photo-hint" id="detailPhotoHint"></div>
-<div class="detail-variant-tools">
-<button class="btn-outline" onclick="document.getElementById('variantFrontInput').click()">رفع صورة الوجه لهذا اللون</button>
-<button class="btn-outline" onclick="document.getElementById('variantBackInput').click()">رفع صورة الظهر لهذا اللون</button>
-</div>
-<input type="file" id="variantFrontInput" accept="image/*" style="display:none" onclick="event.stopPropagation()" onchange="handleVariantImage(event,'front')">
-<input type="file" id="variantBackInput" accept="image/*" style="display:none" onclick="event.stopPropagation()" onchange="handleVariantImage(event,'back')">
 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><span id="detailCat" style="font-size:11.5px;font-weight:700;color:var(--accent-gold)"></span><span id="detailPrice" style="font-size:16px;font-weight:800"></span></div>
 <p id="detailDesc" style="font-size:12px;color:var(--text-secondary);line-height:1.5;margin-bottom:10px"></p>
 <div class="option-group"><span class="option-label">اختر المقاس:</span><div class="chips-wrap" id="detailSizes"></div></div>
@@ -174,19 +184,28 @@ button{font-family:inherit}
 <div class="modal-overlay" id="uploadModal" onclick="closeModalOnBackdrop(event,'uploadModal')">
 <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="uploadTitle">
 <div class="sheet-handle"></div><div class="sheet-header"><div class="sheet-title" id="uploadTitle">إضافة قطعة من هاتفك</div><button class="close-btn" onclick="closeModal('uploadModal')">✕</button></div>
+<div class="variant-builder">
+<div class="variant-builder-title">ألوان القطعة وصور كل لون</div>
+<div class="variant-builder-note">أضف كل لون متوفر عندك، وارفع صور الوجه والظهر الخاصة به. صورة الوجه مطلوبة لكل لون، والظهر اختياري. الزبون سيشاهد الصورة المناسبة فور ضغطه على اللون.</div>
+<div class="variant-editor-fields">
+<div class="form-field"><label for="uploadVariantName">اسم اللون</label><input id="uploadVariantName" class="form-control" maxlength="24" placeholder="مثلاً: بيج"></div>
+<div class="form-field"><label for="uploadVariantColor">درجة اللون</label><div class="variant-color-control"><input id="uploadVariantColor" type="color" value="#D6C7B2" oninput="document.getElementById('uploadVariantHex').textContent=this.value.toUpperCase()"><span id="uploadVariantHex">#D6C7B2</span></div></div>
+</div>
 <div class="upload-row">
-<div class="upload-dropzone compact" onclick="document.getElementById('fileInput').click()">
+<div class="upload-dropzone compact" onclick="document.getElementById('uploadVariantFrontFile').click()">
 <div style="font-size:20px">📸</div><div style="font-weight:700">صورة الوجه (مطلوبة)</div>
-<input type="file" id="fileInput" accept="image/*" style="display:none" onclick="event.stopPropagation()" onchange="handleImageFile(event)">
-<img id="uploadPreview" class="upload-preview" alt="معاينة الوجه">
+<input type="file" id="uploadVariantFrontFile" accept="image/*" style="display:none" onclick="event.stopPropagation()" onchange="handleUploadVariantImage(event,'front')">
+<img id="uploadVariantFrontPreview" class="upload-preview" alt="معاينة وجه اللون">
 </div>
-<div class="upload-dropzone compact" onclick="document.getElementById('backFileInput').click()">
+<div class="upload-dropzone compact" onclick="document.getElementById('uploadVariantBackFile').click()">
 <div style="font-size:20px">↩️</div><div style="font-weight:700">صورة الظهر (اختيارية)</div>
-<input type="file" id="backFileInput" accept="image/*" style="display:none" onclick="event.stopPropagation()" onchange="handleBackImageFile(event)">
-<img id="backUploadPreview" class="upload-preview" alt="معاينة الظهر">
+<input type="file" id="uploadVariantBackFile" accept="image/*" style="display:none" onclick="event.stopPropagation()" onchange="handleUploadVariantImage(event,'back')">
+<img id="uploadVariantBackPreview" class="upload-preview" alt="معاينة ظهر اللون">
 </div>
 </div>
-<div class="detail-photo-hint">بعد إضافة القطعة، افتح تفاصيلها وارفع صور الوجه والظهر لكل لون حتى تتصفح الألوان بصورها الحقيقية.</div>
+<button class="btn-outline variant-add-btn" onclick="addUploadColorVariant()">+ إضافة هذا اللون للقطعة</button>
+<div id="uploadVariantList" class="variant-added-list"></div>
+</div>
 <div class="form-field"><label for="newItemName">اسم القطعة (ملابس أو حذاء)</label><input type="text" id="newItemName" class="form-control" placeholder="مثال: قميص كتان أبيض فاخر" maxlength="70"></div>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
 <div class="form-field"><label for="newItemCat">القسم</label><select id="newItemCat" class="form-control"><option value="shirts">قمصان وتيشيرت</option><option value="hoodies">هوديز وسترات</option><option value="pants">بناطيل</option><option value="formal">بدلات رسمية</option><option value="shoes">أحذية</option><option value="accessories">إكسسوارات</option></select></div>
@@ -268,6 +287,7 @@ if(!Array.isArray(customProducts))customProducts=[];
 if(!Array.isArray(cart))cart=[];
 if(!Array.isArray(favorites))favorites=[];
 let currency='IQD',activeCategory='all',selectedProduct=null,selectedSize='',selectedColor='',discountRate=0,uploadedImageBase64='',uploadedBackImageBase64='',detailView='front';
+let uploadColorVariants=[],draftUploadVariantFront='',draftUploadVariantBack='';
 let productPhotoOverrides=readStore('boutique_product_photo_overrides',{});if(!productPhotoOverrides||typeof productPhotoOverrides!=='object')productPhotoOverrides={};
 let removedProductIds=readStore('boutique_removed_products',[]);
 let soldOutProductIds=readStore('boutique_sold_out_products',[]);
@@ -300,7 +320,7 @@ function getVariantImages(product,color){
 const override=(productPhotoOverrides[product.id]&&productPhotoOverrides[product.id][color])||{};
 const own=(product.colorVariants&&product.colorVariants[color])||{};
 const isBaseColor=Array.isArray(product.colors)&&product.colors[0]===color;
-return {front:override.front||own.front||(isBaseColor?product.img:''),back:override.back||own.back||(isBaseColor?product.backImg||'':'')};
+return {front:override.front||own.front||product.img||'',back:override.back||own.back||(isBaseColor?product.backImg||'':'')};
 }
 function openDetailModal(id){
 const item=getAllProducts().find(function(p){return p.id===id;});if(!item)return;
@@ -315,8 +335,9 @@ renderDetailOptions();updateDetailGallery();document.getElementById('detailModal
 function renderDetailOptions(){
 if(!selectedProduct)return;
 document.getElementById('detailSizes').innerHTML=selectedProduct.sizes.map(function(size){return '<button class="size-chip '+(size===selectedSize?'selected':'')+'" data-size="'+esc(size)+'" onclick="selectSize(this.dataset.size)">'+esc(size)+'</button>';}).join('');
-document.getElementById('detailColors').innerHTML=selectedProduct.colors.map(function(color){return '<button class="color-dot '+(color===selectedColor?'selected':'')+'" style="background:'+esc(color)+'" aria-label="اختيار اللون '+esc(color)+'" title="'+esc(color)+'" data-color="'+esc(color)+'" onclick="selectColor(this.dataset.color)"></button>';}).join('');
-document.getElementById('detailColorCaption').textContent='اللون المختار: '+selectedColor;
+document.getElementById('detailColors').innerHTML=selectedProduct.colors.map(function(color){const label=(selectedProduct.colorNames&&selectedProduct.colorNames[color])||color;return '<button class="color-dot '+(color===selectedColor?'selected':'')+'" style="background:'+esc(color)+'" aria-label="اختيار اللون '+esc(label)+'" title="'+esc(label)+'" data-color="'+esc(color)+'" onclick="selectColor(this.dataset.color)"></button>';}).join('');
+const selectedLabel=(selectedProduct.colorNames&&selectedProduct.colorNames[selectedColor])||selectedColor;
+document.getElementById('detailColorCaption').textContent='اللون المختار: '+selectedLabel+' • '+selectedColor;
 }
 function updateDetailGallery(){
 if(!selectedProduct)return;
@@ -328,32 +349,20 @@ else{img.removeAttribute('src');img.style.display='none';empty.style.display='fl
 document.getElementById('frontViewBtn').classList.toggle('active',detailView==='front');
 document.getElementById('backViewBtn').classList.toggle('active',detailView==='back');
 const missing=[];if(!images.front)missing.push('الوجه');if(!images.back)missing.push('الظهر');
-document.getElementById('detailPhotoHint').textContent=missing.length?'صور '+missing.join(' و ')+' لهذا اللون غير متوفرة بعد. ارفع الصور من الزرين أعلاه حتى تشاهد اللون بصورة حقيقية.':'تستطيع التبديل بين الوجه والظهر ومقارنة هذا اللون قبل إضافته للسلة.';
+document.getElementById('detailPhotoHint').textContent=images.back?'اضغط على أي لون لمشاهدة صورته، ويمكنك التبديل بين الوجه والظهر قبل الشراء.':'تتبدل صورة الوجه تلقائياً مع اللون المختار. صورة الظهر غير مضافة لهذا اللون.';
 }
 function setProductView(view){detailView=view;updateDetailGallery();}
 function selectColor(color){selectedColor=color;detailView='front';renderDetailOptions();updateDetailGallery();}
-function handleVariantImage(event,side){
-const file=event.target.files&&event.target.files[0];event.target.value='';if(!file||!selectedProduct)return;
-compressImageFile(file,function(data){
-const id=selectedProduct.id,color=selectedColor;
-if(!productPhotoOverrides[id])productPhotoOverrides[id]={};
-if(!productPhotoOverrides[id][color])productPhotoOverrides[id][color]={};
-const previous=productPhotoOverrides[id][color][side];productPhotoOverrides[id][color][side]=data;
-if(!store('boutique_product_photo_overrides',productPhotoOverrides)){
-if(previous)productPhotoOverrides[id][color][side]=previous;else delete productPhotoOverrides[id][color][side];return;
-}
-detailView=side;updateDetailGallery();showToast('تم حفظ صورة '+(side==='front'?'الوجه':'الظهر')+' لهذا اللون');
-});
-}
 function selectSize(size){selectedSize=size;renderDetailOptions();}
-function selectColor(color){selectedColor=color;renderDetailOptions();}
+function selectColor(color){selectedColor=color;detailView='front';renderDetailOptions();updateDetailGallery();}
 function addCurrentToCart(){
 if(!selectedProduct)return;
 const key=selectedProduct.id+'_'+selectedSize+'_'+selectedColor;
 const variantImages=getVariantImages(selectedProduct,selectedColor);
 const cartImage=variantImages.front||selectedProduct.img;
+const colorName=(selectedProduct.colorNames&&selectedProduct.colorNames[selectedColor])||selectedColor;
 const existing=cart.find(function(c){return c.key===key;});
-if(existing)existing.qty+=1;else cart.push({key:key,id:selectedProduct.id,name:selectedProduct.name,img:cartImage,priceIQD:selectedProduct.priceIQD,priceUSD:selectedProduct.priceUSD,size:selectedSize,color:selectedColor,qty:1});
+if(existing)existing.qty+=1;else cart.push({key:key,id:selectedProduct.id,name:selectedProduct.name,img:cartImage,priceIQD:selectedProduct.priceIQD,priceUSD:selectedProduct.priceUSD,size:selectedSize,color:selectedColor,colorName:colorName,qty:1});
 if(!store('boutique_cart',cart)){if(existing)existing.qty-=1;else cart.pop();return;}
 updateCartUI();closeModal('detailModal');showToast('تمت إضافة القطعة إلى السلة');
 }
@@ -364,11 +373,46 @@ if(!store('boutique_custom_products',customProducts)){customProducts=old;return;
 cart=cart.filter(function(c){return c.id!==selectedProduct.id;});store('boutique_cart',cart);favorites=favorites.filter(function(id){return id!==selectedProduct.id;});store('boutique_favs',favorites);
 closeModal('detailModal');renderRail();updateCartUI();showToast('تم حذف القطعة المضافة');
 }
+function resetUploadVariantDraft(){
+draftUploadVariantFront='';draftUploadVariantBack='';
+document.getElementById('uploadVariantName').value='';
+document.getElementById('uploadVariantColor').value='#D6C7B2';
+document.getElementById('uploadVariantHex').textContent='#D6C7B2';
+['uploadVariantFrontFile','uploadVariantBackFile'].forEach(function(id){document.getElementById(id).value='';});
+['uploadVariantFrontPreview','uploadVariantBackPreview'].forEach(function(id){const img=document.getElementById(id);img.removeAttribute('src');img.style.display='none';});
+}
+function handleUploadVariantImage(event,side){
+const file=event.target.files&&event.target.files[0];event.target.value='';if(!file)return;
+compressImageFile(file,function(data){
+if(side==='front'){draftUploadVariantFront=data;const img=document.getElementById('uploadVariantFrontPreview');img.src=data;img.style.display='block';}
+else{draftUploadVariantBack=data;const img=document.getElementById('uploadVariantBackPreview');img.src=data;img.style.display='block';}
+});
+}
+function addUploadColorVariant(){
+const name=document.getElementById('uploadVariantName').value.trim();
+const color=document.getElementById('uploadVariantColor').value.toUpperCase();
+if(!name){showToast('اكتب اسم اللون حتى يعرفه الزبون');return;}
+if(!draftUploadVariantFront){showToast('ارفع صورة وجه هذا اللون أولاً');return;}
+if(uploadColorVariants.some(function(v){return v.color===color;})){showToast('هذا اللون مضاف بالفعل؛ اختر درجة مختلفة');return;}
+if(uploadColorVariants.length>=8){showToast('يمكنك إضافة 8 ألوان كحد أقصى للقطعة الواحدة');return;}
+uploadColorVariants.push({name:name,color:color,front:draftUploadVariantFront,back:draftUploadVariantBack});
+renderUploadColorVariants();resetUploadVariantDraft();showToast('تمت إضافة اللون وصوره');
+}
+function renderUploadColorVariants(){
+const list=document.getElementById('uploadVariantList');
+if(!uploadColorVariants.length){list.innerHTML='<div class="detail-photo-hint">لم تضف ألواناً بعد. ابدأ بإضافة اللون الأول وصورة وجهه.</div>';return;}
+list.innerHTML=uploadColorVariants.map(function(v,index){
+return '<div class="variant-added-card"><div class="variant-added-head"><span class="variant-added-swatch" style="background:'+esc(v.color)+'"></span><span class="variant-added-name">'+esc(v.name)+' <span class="variant-added-status">'+esc(v.color)+'</span></span><button class="variant-remove-btn" data-index="'+index+'" onclick="removeUploadColorVariant(Number(this.dataset.index))">حذف</button></div><div class="variant-mini-images"><img src="'+esc(v.front)+'" alt="وجه '+esc(v.name)+'">'+(v.back?'<img src="'+esc(v.back)+'" alt="ظهر '+esc(v.name)+'">':'<span class="variant-mini-empty">لا ظهر</span>')+'</div></div>';
+}).join('');
+}
+function removeUploadColorVariant(index){
+if(!Number.isInteger(index)||index<0||index>=uploadColorVariants.length)return;
+uploadColorVariants.splice(index,1);renderUploadColorVariants();showToast('تم حذف اللون من القطعة');
+}
 function openUploadModal(){
-uploadedImageBase64='';uploadedBackImageBase64='';
-['fileInput','backFileInput'].forEach(function(id){document.getElementById(id).value='';});
-['uploadPreview','backUploadPreview'].forEach(function(id){const el=document.getElementById(id);el.style.display='none';el.removeAttribute('src');});
+uploadedImageBase64='';uploadedBackImageBase64='';uploadColorVariants=[];
 document.getElementById('newItemName').value='';document.getElementById('newItemPriceIQD').value='';document.getElementById('newItemDesc').value='';
+resetUploadVariantDraft();renderUploadColorVariants();
 document.getElementById('uploadModal').classList.add('open');
 }
 function compressImageFile(file,onDone){
@@ -402,16 +446,19 @@ compressImageFile(file,function(data){uploadedBackImageBase64=data;const preview
 function saveNewProduct(){
 const name=document.getElementById('newItemName').value.trim(),category=document.getElementById('newItemCat').value;
 const priceIQD=Number(document.getElementById('newItemPriceIQD').value),desc=document.getElementById('newItemDesc').value.trim();
-if(!uploadedImageBase64){showToast('يرجى اختيار صورة للقطعة أولاً');return;}
 if(!name||!Number.isSafeInteger(priceIQD)||priceIQD<=0){showToast('يرجى إدخال الاسم والسعر الصحيح');return;}
+if(!uploadColorVariants.length){showToast('أضف لوناً واحداً على الأقل مع صورة وجهه');return;}
+if(uploadColorVariants.some(function(v){return !v.front;})){showToast('تأكد من وجود صورة وجه لكل لون');return;}
 const autoSizes=category==='shoes'?['40','41','42','43','44','45']:category==='accessories'?['مقاس موحد']:['S','M','L','XL'];
-const colors=['#FFFFFF','#1A1816','#B08D57'];
-const colorVariants={};colorVariants[colors[0]]={front:uploadedImageBase64,back:uploadedBackImageBase64};
-const product={id:'custom_'+Date.now(),name:name,category:category,priceIQD:priceIQD,priceUSD:Math.max(1,Math.round(priceIQD/1500)),sizes:autoSizes,colors:colors,colorVariants:colorVariants,backImg:uploadedBackImageBase64,desc:desc||'قطعة مضافة من خزانة الملابس الخاصة بك.',img:uploadedImageBase64,isCustom:true};
+const colors=uploadColorVariants.map(function(v){return v.color;});
+const colorVariants={},colorNames={};
+uploadColorVariants.forEach(function(v){colorVariants[v.color]={front:v.front,back:v.back||''};colorNames[v.color]=v.name;});
+const firstVariant=uploadColorVariants[0];
+const product={id:'custom_'+Date.now(),name:name,category:category,priceIQD:priceIQD,priceUSD:Math.max(1,Math.round(priceIQD/1500)),sizes:autoSizes,colors:colors,colorNames:colorNames,colorVariants:colorVariants,backImg:firstVariant.back||'',desc:desc||'قطعة مضافة من خزانة الملابس الخاصة بك.',img:firstVariant.front,isCustom:true};
 customProducts.unshift(product);
 if(!store('boutique_custom_products',customProducts)){customProducts.shift();return;}
 closeModal('uploadModal');activeCategory='all';document.querySelectorAll('.cat-pill').forEach(function(p){p.classList.toggle('active',p.dataset.cat==='all');});
-document.getElementById('searchInput').value='';renderRail();document.getElementById('hangersTrack').scrollLeft=0;showToast('تمت إضافة القطعة إلى العلاقة بنجاح');
+document.getElementById('searchInput').value='';renderRail();document.getElementById('hangersTrack').scrollLeft=0;showToast('تمت إضافة القطعة مع جميع ألوانها بنجاح');
 }
 function updateCartUI(){
 const count=cart.reduce(function(total,item){return total+Math.max(0,Number(item.qty)||0);},0);
@@ -426,7 +473,7 @@ document.getElementById('cartDiscount').textContent=formatPrice(discIQD,discUSD)
 document.getElementById('cartFinalTotal').textContent=formatPrice(finalIQD,finalUSD);
 const list=document.getElementById('cartItemsList');
 if(!cart.length){list.innerHTML='<div style="text-align:center;padding:24px 0;color:var(--text-secondary);font-size:12.5px">سلة المشتريات فارغة حالياً</div>';return;}
-list.innerHTML=cart.map(function(item,index){return '<div class="cart-item"><img src="'+esc(item.img)+'" alt=""><div class="cart-item-info"><div style="font-size:12.5px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(item.name)+'</div><div style="font-size:11px;color:var(--text-secondary)">المقاس: '+esc(item.size)+'</div><div style="font-size:12px;font-weight:700;color:var(--accent-gold)">'+formatPrice(item.priceIQD*item.qty,item.priceUSD*item.qty)+'</div></div><div class="qty-controls"><button class="qty-btn" aria-label="تقليل الكمية" onclick="changeQty('+index+',-1)">-</button><span style="font-size:12px;font-weight:700;min-width:16px;text-align:center">'+item.qty+'</span><button class="qty-btn" aria-label="زيادة الكمية" onclick="changeQty('+index+',1)">+</button></div></div>';}).join('');
+list.innerHTML=cart.map(function(item,index){return '<div class="cart-item"><img src="'+esc(item.img)+'" alt=""><div class="cart-item-info"><div style="font-size:12.5px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(item.name)+'</div><div style="font-size:11px;color:var(--text-secondary)">المقاس: '+esc(item.size)+'</div><div style="font-size:11px;color:var(--text-secondary)">اللون: '+esc(item.colorName||item.color||'')+'</div><div style="font-size:12px;font-weight:700;color:var(--accent-gold)">'+formatPrice(item.priceIQD*item.qty,item.priceUSD*item.qty)+'</div></div><div class="qty-controls"><button class="qty-btn" aria-label="تقليل الكمية" onclick="changeQty('+index+',-1)">-</button><span style="font-size:12px;font-weight:700;min-width:16px;text-align:center">'+item.qty+'</span><button class="qty-btn" aria-label="زيادة الكمية" onclick="changeQty('+index+',1)">+</button></div></div>';}).join('');
 }
 function changeQty(index,delta){
 if(!cart[index])return;cart[index].qty+=delta;if(cart[index].qty<=0)cart.splice(index,1);
@@ -471,7 +518,8 @@ function saveBoutiqueSettings(){
 }
 function currentProductShareText(){
  if(!selectedProduct)return '';
- return 'شاهد هذه القطعة من خزانة الأناقة: '+selectedProduct.name+'\nالسعر: '+formatPrice(selectedProduct.priceIQD,selectedProduct.priceUSD)+'\n'+(selectedProduct.desc||'');
+ const colorName=(selectedProduct.colorNames&&selectedProduct.colorNames[selectedColor])||selectedColor;
+return 'شاهد هذه القطعة من خزانة الأناقة: '+selectedProduct.name+'\nاللون: '+colorName+'\nالمقاس: '+selectedSize+'\nالسعر: '+formatPrice(selectedProduct.priceIQD,selectedProduct.priceUSD)+'\n'+(selectedProduct.desc||'');
 }
 function shareCurrentProduct(){
  if(!selectedProduct)return;
@@ -483,7 +531,8 @@ function shareCurrentProduct(){
 }
 function contactBoutiqueWhatsApp(){
  if(!boutiqueWhatsApp){showToast('أضف رقم واتساب من إعدادات المتجر أولاً');openSettingsModal();return;}
- const message='السلام عليكم، أود الاستفسار عن: '+(selectedProduct?selectedProduct.name:'منتجات خزانة الأناقة');
+ const colorName=selectedProduct&&selectedProduct.colorNames&&selectedProduct.colorNames[selectedColor]||selectedColor;
+const message='السلام عليكم، أود الاستفسار عن: '+(selectedProduct?selectedProduct.name:'منتجات خزانة الأناقة')+(selectedProduct?'\nاللون: '+colorName+'\nالمقاس: '+selectedSize:'');
  const url='https://wa.me/'+boutiqueWhatsApp+'?text='+encodeURIComponent(message);
  if(window.AndroidBridge&&AndroidBridge.openUrl){AndroidBridge.openUrl(url);return;}
  window.open(url,'_blank');
