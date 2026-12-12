@@ -361,7 +361,7 @@ if(!selectedProduct)return;
 const key=selectedProduct.id+'_'+selectedSize+'_'+selectedColor;
 const variantImages=getVariantImages(selectedProduct,selectedColor);
 const cartImage=variantImages.front||selectedProduct.img;
-const colorName=(selectedProduct.colorNames&&selectedProduct.colorNames[selectedColor])||selectedColor;
+const shareOverride=(productPhotoOverrides[selectedProduct.id]&&productPhotoOverrides[selectedProduct.id][selectedColor])||{};const colorName=(selectedProduct.colorNames&&selectedProduct.colorNames[selectedColor])||shareOverride.name||selectedColor;
 const existing=cart.find(function(c){return c.key===key;});
 if(existing)existing.qty+=1;else cart.push({key:key,id:selectedProduct.id,name:selectedProduct.name,img:cartImage,priceIQD:selectedProduct.priceIQD,priceUSD:selectedProduct.priceUSD,size:selectedSize,color:selectedColor,colorName:colorName,qty:1});
 if(!store('boutique_cart',cart)){if(existing)existing.qty-=1;else cart.pop();return;}
@@ -532,7 +532,7 @@ function shareCurrentProduct(){
 }
 function contactBoutiqueWhatsApp(){
  if(!boutiqueWhatsApp){showToast('أضف رقم واتساب من إعدادات المتجر أولاً');openSettingsModal();return;}
- const colorName=selectedProduct&&selectedProduct.colorNames&&selectedProduct.colorNames[selectedColor]||selectedColor;
+ const waOverride=selectedProduct&&(productPhotoOverrides[selectedProduct.id]&&productPhotoOverrides[selectedProduct.id][selectedColor])||{};const colorName=selectedProduct&&((selectedProduct.colorNames&&selectedProduct.colorNames[selectedColor])||waOverride.name)||selectedColor;
 const message='السلام عليكم، أود الاستفسار عن: '+(selectedProduct?selectedProduct.name:'منتجات خزانة الأناقة')+(selectedProduct?'\nاللون: '+colorName+'\nالمقاس: '+selectedSize:'');
  const url='https://wa.me/'+boutiqueWhatsApp+'?text='+encodeURIComponent(message);
  if(window.AndroidBridge&&AndroidBridge.openUrl){AndroidBridge.openUrl(url);return;}
@@ -606,7 +606,7 @@ function renderProductVariantEditor(product){
  const saved=productPhotoOverrides[product.id]||{};
  target.innerHTML=(product.colors||[]).map(function(color,index){
   const item=saved[color]||{},name=(product.colorNames&&product.colorNames[color])||item.name||('اللون '+(index+1));
-  return '<div class="variant-added-card" style="padding:12px;margin-bottom:10px"><div class="variant-added-head"><span class="variant-added-swatch" style="background:'+esc(color)+'"></span><strong>'+esc(color)+'</strong><span class="variant-added-status">لون المنتج</span></div><div class="form-field"><label>اسم اللون الظاهر للمشتري</label><input class="form-control" maxlength="24" value="'+esc(name)+'" data-color="'+esc(color)+'" oninput="updateExistingVariantName(this.dataset.color,this.value)"></div><div class="variant-mini-images">'+(item.front?'<img src="'+esc(item.front)+'" alt="صورة الوجه">':'<span class="variant-mini-empty">لم ترفع صورة وجه لهذا اللون</span>')+(item.back?'<img src="'+esc(item.back)+'" alt="صورة الظهر">':'<span class="variant-mini-empty">صورة الظهر اختيارية</span>')+'</div><div class="upload-row" style="margin-top:8px"><label class="btn-outline" style="display:block;text-align:center">رفع صورة الوجه<input type="file" accept="image/*" hidden data-color="'+esc(color)+'" onchange="handleExistingVariantImage(this,\'front\')"></label><label class="btn-outline" style="display:block;text-align:center">رفع صورة الظهر (اختياري)<input type="file" accept="image/*" hidden data-color="'+esc(color)+'" onchange="handleExistingVariantImage(this,\'back\')"></label></div></div>';
+  return '<div class="variant-added-card" style="padding:12px;margin-bottom:10px"><div class="variant-added-head"><span class="variant-added-swatch" style="background:'+esc(color)+'"></span><strong>'+esc(color)+'</strong><span class="variant-added-status">لون المنتج</span></div><div class="form-field"><label>اسم اللون الظاهر للمشتري</label><input class="form-control" maxlength="24" value="'+esc(name)+'" data-color="'+esc(color)+'" oninput="updateExistingVariantName(this.dataset.color,this.value)"></div><div class="variant-mini-images">'+(item.front?'<img src="'+esc(item.front)+'" alt="صورة الوجه">':'<span class="variant-mini-empty">لم ترفع صورة وجه لهذا اللون</span>')+(item.back?'<img src="'+esc(item.back)+'" alt="صورة الظهر">':'<span class="variant-mini-empty">صورة الظهر اختيارية</span>')+'</div><div class="upload-row" style="margin-top:8px"><label class="btn-outline" style="display:block;text-align:center">رفع صورة الوجه<input type="file" accept="image/*" hidden data-color="'+esc(color)+'" onchange="handleExistingVariantImage(this,&quot;front&quot;)"></label><label class="btn-outline" style="display:block;text-align:center">رفع صورة الظهر (اختياري)<input type="file" accept="image/*" hidden data-color="'+esc(color)+'" onchange="handleExistingVariantImage(this,&quot;back&quot;)"></label></div></div>';
  }).join('')||'<div class="empty-state">هذه القطعة لا تحتوي على ألوان محددة.</div>';
 }
 function updateExistingVariantName(color,name){
