@@ -49,7 +49,6 @@ public class MainActivity extends Activity {
         webView.setWebViewClient(new WebViewClient() {
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
-                // Keep the shop inside its app; external links are not opened by product cards.
                 return false;
             }
         });
@@ -59,16 +58,18 @@ public class MainActivity extends Activity {
             public boolean onShowFileChooser(WebView view,
                     ValueCallback<Uri[]> filePathCallback,
                     FileChooserParams fileChooserParams) {
-                if (pendingFileCallback != null) {
-                    pendingFileCallback.onReceiveValue(null);
-                }
+                if (pendingFileCallback != null) pendingFileCallback.onReceiveValue(null);
                 pendingFileCallback = filePathCallback;
-                Intent picker = new Intent(Intent.ACTION_GET_CONTENT);
+
+                // SAF provides an explicit read grant for content:// image URIs.
+                Intent picker = new Intent(Intent.ACTION_OPEN_DOCUMENT);
                 picker.addCategory(Intent.CATEGORY_OPENABLE);
                 picker.setType("image/*");
+                picker.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                picker.addFlags(Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);
                 try {
                     startActivityForResult(
-                            Intent.createChooser(picker, "اختر صورة القطعة"),
+                            Intent.createChooser(picker, "اختر صورة من المعرض أو الملفات"),
                             IMAGE_PICKER_REQUEST);
                     return true;
                 } catch (Exception exception) {
@@ -92,7 +93,14 @@ public class MainActivity extends Activity {
         if (requestCode == IMAGE_PICKER_REQUEST && pendingFileCallback != null) {
             Uri[] results = null;
             if (resultCode == RESULT_OK && data != null && data.getData() != null) {
-                results = new Uri[] { data.getData() };
+                Uri selectedUri = data.getData();
+                try {
+                    int flags = data.getFlags() & Intent.FLAG_GRANT_READ_URI_PERMISSION;
+                    getContentResolver().takePersistableUriPermission(selectedUri, flags);
+                } catch (Exception ignored) {
+                    // Temporary read grant remains valid for this file selection.
+                }
+                results = new Uri[] { selectedUri };
             }
             pendingFileCallback.onReceiveValue(results);
             pendingFileCallback = null;
@@ -107,11 +115,8 @@ public class MainActivity extends Activity {
 
     @Override
     public void onBackPressed() {
-        if (webView != null && webView.canGoBack()) {
-            webView.goBack();
-        } else {
-            super.onBackPressed();
-        }
+        if (webView != null && webView.canGoBack()) webView.goBack();
+        else super.onBackPressed();
     }
 
     @Override
